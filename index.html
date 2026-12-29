@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#242629">
+<title>BURAK BOT</title>
+<style>
+:root{--bg:#242629;--panel:#2d3034;--panel2:#35393e;--line:#454a50;--white:#f5f6f7;--muted:#aeb4bb;--accent:#e8eaec}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#41464b 0%,#292c30 48%,#202225 100%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+.splash{position:fixed;inset:0;z-index:5;background:linear-gradient(145deg,#45494e,#222529 65%);display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .65s,visibility .65s}.splash.hide{opacity:0;visibility:hidden}
+.horse{width:94px;height:94px;margin-bottom:18px;filter:drop-shadow(0 8px 18px #1118)}.brand{font-weight:800;letter-spacing:5px;font-size:27px}.tag{color:#c4c8cc;font-size:11px;letter-spacing:3px;margin-top:9px}
+.app{max-width:900px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:0 18px}
+header{height:72px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff16}.mini{width:39px;height:39px;border-radius:12px;background:#f0f1f2;display:grid;place-items:center}.mini svg{width:27px;height:27px;fill:#33383d}.headname{font-weight:800;letter-spacing:2px}.status{margin-left:auto;color:#c4c9ce;font-size:12px;display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;background:#a9d5b2;border-radius:50%;box-shadow:0 0 10px #a9d5b2}
+main{flex:1;display:flex;flex-direction:column;padding:42px 0 22px}.welcome{text-align:center;margin:20px auto 34px;max-width:560px}.hero-horse{width:76px;height:76px;opacity:.95;margin-bottom:16px}.welcome h1{font-size:clamp(27px,5vw,40px);margin:0 0 10px;letter-spacing:-1px}.welcome p{color:var(--muted);margin:0;font-size:14px;line-height:1.6}
+.quick{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:22px}.chip{border:1px solid #ffffff20;background:#ffffff08;color:#d8dce0;border-radius:999px;padding:9px 13px;font-size:12px;cursor:pointer}.chip:hover{background:#ffffff16}
+.chat{width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}.msg{max-width:86%;padding:15px 17px;border-radius:17px;line-height:1.65;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.user{align-self:flex-end;background:#e7e9eb;color:#24272a;border-bottom-right-radius:5px}.bot{align-self:flex-start;background:#34383d;border:1px solid #ffffff12;border-bottom-left-radius:5px}.botlabel{font-size:10px;letter-spacing:1.6px;color:#c6cbd0;font-weight:800;margin-bottom:7px}.thinking{display:flex;align-items:center;gap:9px;color:#d4d8dc;font-size:13px}.spinner{width:15px;height:15px;border:2px solid #ffffff35;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.composer-wrap{position:sticky;bottom:0;padding:18px 0 22px;background:linear-gradient(transparent,#242629 22%)}.composer{max-width:760px;margin:auto;border:1px solid #ffffff26;background:#303439;border-radius:18px;padding:9px;display:flex;align-items:flex-end;gap:9px;box-shadow:0 12px 35px #0003}.composer textarea{flex:1;resize:none;border:0;outline:0;background:transparent;color:white;font:inherit;font-size:14px;line-height:1.5;max-height:130px;padding:9px 8px}.composer textarea::placeholder{color:#aab0b6}.send{border:0;background:#f0f1f2;color:#26292c;width:43px;height:43px;border-radius:13px;cursor:pointer;font-size:20px;font-weight:700}.send:disabled{opacity:.45;cursor:not-allowed}.hint{text-align:center;color:#969da4;font-size:10px;margin-top:10px}
+footer{text-align:center;color:#818890;font-size:10px;padding:0 0 16px}
+@media(max-width:600px){.app{padding:0 13px}main{padding-top:25px}.welcome{margin:20px auto 25px}.msg{max-width:94%}.brand{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="splash" id="splash">
+  
+  <div class="brand">BURAK BOT</div><div class="tag">SOR · KEŞFET · ÖĞREN</div>
+</div>
+<div class="app">
+<header>
+ 
+ <div class="headname">BURAK BOT</div><div class="status"><span class="dot"></span> Hazır</div>
+</header>
+<main>
+ <section class="welcome" id="welcome">
+  
+  <h1>Bugün ne öğrenmek istersin?</h1><p>Aklındaki soruyu yaz. BURAK BOT sana sade, anlaşılır ve açıklayıcı bir cevap hazırlasın.</p>
+  <div class="quick"><button class="chip" data-q="Tarih boyunca önemli medeniyetler hangileridir?">Tarih hakkında sor</button><button class="chip" data-q="Yapay zekâ nasıl çalışır?">Teknoloji hakkında sor</button><button class="chip" data-q="Kara delik nedir?">Bilim hakkında sor</button></div>
+ </section>
+ <section class="chat" id="chat" aria-live="polite"></section>
+</main>
+<div class="composer-wrap"><form class="composer" id="form"><textarea id="question" rows="1" placeholder="Bir şey sor..." required></textarea><button class="send" id="send" aria-label="Gönder">↑</button></form><div class="hint">BURAK BOT yanıtları yapay zekâ tarafından oluşturulur; önemli bilgileri doğrula.</div></div>
+<footer>BURAK BOT · Sade cevaplar, büyük merak.</footer>
+</div>
+<script>
+const form=document.getElementById('form'), input=document.getElementById('question'), chat=document.getElementById('chat'), send=document.getElementById('send'), welcome=document.getElementById('welcome');
+setTimeout(()=>document.getElementById('splash').classList.add('hide'),1900);
+function add(text,kind){const el=document.createElement('div');el.className='msg '+kind;if(kind==='bot'){const label=document.createElement('div');label.className='botlabel';label.textContent='BURAK BOT';el.appendChild(label)}const body=document.createElement('div');body.textContent=text;el.appendChild(body);chat.appendChild(el);el.scrollIntoView({behavior:'smooth',block:'end'});return el}
+async function ask(q){q=q.trim();if(!q||send.disabled)return;welcome.style.display='none';add(q,'user');input.value='';input.style.height='auto';send.disabled=true;
+ const wait=document.createElement('div');wait.className='msg bot';wait.innerHTML='<div class="botlabel">BURAK BOT</div><div class="thinking"><span class="spinner"></span><span>Düşünüyor...</span></div>';chat.appendChild(wait);wait.scrollIntoView({behavior:'smooth',block:'end'});
+ try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Sunucu hatası');wait.remove();add(data.answer||'Cevap alınamadı.','bot')}
+ catch(e){wait.remove();add('Bağlantı kurulamadı. İnternet bağlantını veya sitenin sunucu ayarlarını kontrol et.','bot')}
+ finally{send.disabled=false;input.focus()}}
+form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
+input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px'});
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.q;ask(input.value)}));
+</script>
+</body></html>
